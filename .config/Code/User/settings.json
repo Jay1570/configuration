@@ -10,19 +10,23 @@
   "workbench.editorAssociations": {
     "*.docx": "default"
   },
+  "workbench.editor.newTabButton": true,
+  "diffEditor.diffAlgorithm": "advanced-wasm",
   "window.titleBarStyle": "custom",
   "window.density.layout": "compact",
   "window.confirmSaveUntitledWorkspace": false,
   "window.restoreWindows": "none",
   "workbench.colorCustomizations": {
-    "statusBar.background": "#5f0000",
-    "statusBar.noFolderBackground": "#5f0000",
+    "statusBar.background": "#005f5f",
+    "statusBar.noFolderBackground": "#005f5f",
     "statusBar.noFolderForeground": "#ffffff",
-    "statusBar.debuggingBackground": "#5f0000",
+    "statusBar.debuggingBackground": "#005f5f",
     "statusBar.foreground": "#ffffff",
-    "statusBar.debuggingForeground": "#ffffff"
+    "statusBar.debuggingForeground": "#ffffff",
+    "statusBarItem.prominentBackground": "#005f5f",
+    "statusBarItem.prominentForeground": "#ffffff"
   },
-  "editor.fontSize": 14,
+  "editor.fontSize": 14.5,
   "editor.fontFamily": "Jetbrains Mono, Consolas, 'Courier New', monospace",
   "editor.fontLigatures": true,
   "editor.lineNumbers": "relative",
@@ -42,6 +46,7 @@
   "editor.formatOnType": true,
   "editor.minimap.size": "fill",
   "editor.minimap.showSlider": "always",
+  "editor.textMateWebAssembly": true,
   "files.autoSave": "afterDelay",
   "files.associations": {
     "*.json": "json"
@@ -509,6 +514,8 @@
     "workbench.editor.empty.hint",
     "workbench.secondarySideBar.defaultVisibility",
     "workbench.colorCustomizations",
+    "workbench.editor.newTabButton",
+    "diffEditor.diffAlgorithm",
     "window.titleBarStyle",
     "window.density.layout",
     "window.confirmSaveUntitledWorkspace",
@@ -533,6 +540,7 @@
     "editor.formatOnType",
     "editor.minimap.size",
     "editor.minimap.showSlider",
+    "editor.textMateWebAssembly",
     "files.autoSave",
     "files.associations",
     "explorer.confirmDelete",
