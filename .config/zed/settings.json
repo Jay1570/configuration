@@ -1,0 +1,197 @@
+// Zed settings ported from your VS Code profiles (Default + Flutter, Node-Bun,
+// Python, Java, Go, C-CPP). In VS Code every Default setting was applied to all
+// profiles, so one file with per-language blocks behaves the same as the 7 profiles.
+{
+    // ---- Appearance ----
+    "proxy": "",
+    "outline_panel": {
+        "folder_indicator": "both",
+    },
+    "which_key": {
+        "enabled": true,
+    },
+    "restore_on_startup": "launchpad",
+    "cli_default_open_behavior": "new_window",
+    "icon_theme": "Zed (Default)",
+    "git_panel": {
+        "entry_primary_click_action": "file_diff",
+        "collapse_untracked_diff": true,
+        "date_style": "absolute",
+        "group_by": "staging",
+    },
+    "project_panel": {
+        "indent_guides": {
+            "show": "always",
+        },
+        "git_status_indicator": true,
+        "diagnostic_badges": false,
+        "scrollbar": {
+            "horizontal_scroll": true,
+        },
+        "entry_spacing": "standard",
+        "folder_indicator": "both",
+        "dock": "left",
+    },
+    "base_keymap": "VSCode",
+    "theme": "Ayu Dark",
+    "theme_overrides": {
+        "Ayu Dark": {
+            "status_bar.background": "#5f0000",
+        },
+    },
+    "buffer_font_family": "JetBrainsMonoNL Nerd Font Mono",
+    "buffer_font_size": 14.5,
+    "buffer_font_features": { "calt": true }, // ligatures
+    "relative_line_numbers": "enabled",
+    "cursor_blink": false,
+    "vertical_scroll_margin": 8,
+    "scroll_beyond_last_line": "off",
+    "soft_wrap": "none",
+    "mouse_wheel_zoom": false,
+    "colorize_brackets": true,
+    "minimap": { "show": "always", "thumb": "always" },
+    "unstable.ui_density": "compact",
+    "on_new_window": "launchpad",
+
+    // ---- Editing ----
+    "tab_size": 4,
+    "hard_tabs": false,
+    "format_on_save": "on",
+    "autosave": { "after_delay": { "milliseconds": 1000 } },
+    "disable_ai": true,
+
+    // ---- Diagnostics / Git (Error Lens, Git Blame, git.autofetch) ----
+    "diagnostics": { "inline": { "enabled": true } },
+    "git": {
+        "stash_picker": {
+            "date_style": "absolute",
+        },
+        "inline_blame": { "date_style": "absolute", "enabled": true },
+        "auto_fetch": { "enabled": true, "interval_secs": 60 },
+    },
+
+    // ---- Terminal ----
+    "terminal": {
+        "shell": { "program": "zsh" },
+        "blinking": "on",
+    },
+
+    // ---- Vim ----
+    "vim_mode": true,
+    "vim": {
+        "use_system_clipboard": "always",
+        "use_smartcase_find": true,
+        "highlight_on_yank_duration": 200,
+    },
+
+    // ---- Extensions Zed should install (the rest are built in) ----
+    "auto_install_extensions": {
+        "html": true,
+        "dart": true, // Dart + Flutter
+        "java": true, // jdtls (covers Gradle/Maven)
+        "cmake": true, // CMake Tools
+    },
+
+    // ---- Per-language settings (the old profile-specific bits) ----
+    "languages": {
+        // Flutter profile
+        "Dart": {
+            "tab_size": 2,
+            "hard_tabs": false,
+            "wrap_guides": [80],
+            "formatter": "language_server",
+            "completions": { "words": "disabled" },
+        },
+        // C-CPP profile ([c] block)
+        "C": {
+            "completions": { "words": "disabled" },
+        },
+        // Python profile (autopep8 must be installed: pipx install autopep8)
+        "Python": {
+            "formatter": {
+                "external": { "command": "autopep8", "arguments": ["-"] },
+            },
+        },
+        "Java": {
+            "formatter": "language_server",
+        },
+        // Node-Bun profile (Prettier, 4 spaces, semicolons, double quotes)
+        "JavaScript": {
+            "tab_size": 4,
+            "prettier": {
+                "allowed": true,
+                "tabWidth": 4,
+                "semi": true,
+                "singleQuote": false,
+                "useTabs": false,
+            },
+        },
+        "TypeScript": {
+            "tab_size": 4,
+            "prettier": {
+                "allowed": true,
+                "tabWidth": 4,
+                "semi": true,
+                "singleQuote": false,
+                "useTabs": false,
+            },
+        },
+        "TSX": {
+            "tab_size": 4,
+            "prettier": {
+                "allowed": true,
+                "tabWidth": 4,
+                "semi": true,
+                "singleQuote": false,
+                "useTabs": false,
+            },
+        },
+        "HTML": {
+            "tab_size": 4,
+            "prettier": {
+                "allowed": true,
+                "tabWidth": 4,
+                "semi": true,
+                "singleQuote": false,
+                "useTabs": false,
+            },
+        },
+        "JSON": {
+            "tab_size": 4,
+            "hard_tabs": false,
+            "prettier": { "allowed": true, "tabWidth": 4, "useTabs": false },
+        },
+    },
+
+    // ---- Language servers ----
+    "lsp": {
+        // Java profile: jdk.jdkhome
+        "jdtls": {
+            "settings": { "java_home": "/usr/lib/jvm/java-25-openjdk" },
+        },
+        // Node-Bun profile: tsserver memory + import preferences
+        // (Zed's own default tsserver limit is 8192 MB; yours was 2048)
+        "vtsls": {
+            "settings": {
+                "typescript": {
+                    "tsserver": { "maxTsServerMemory": 2048 },
+                    "updateImportsOnFileMove": { "enabled": "always" },
+                    "preferences": {
+                        "importModuleSpecifier": "non-relative",
+                        "importModuleSpecifierEnding": "js",
+                        "includePackageJsonAutoImports": "on",
+                    },
+                },
+                "javascript": {
+                    "tsserver": { "maxTsServerMemory": 2048 },
+                    "updateImportsOnFileMove": { "enabled": "always" },
+                    "preferences": {
+                        "importModuleSpecifier": "non-relative",
+                        "importModuleSpecifierEnding": "js",
+                        "includePackageJsonAutoImports": "on",
+                    },
+                },
+            },
+        },
+    },
+}

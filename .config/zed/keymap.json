@@ -1,0 +1,91 @@
+// Zed keymap ported from your VS Code Vim bindings (leader = space).
+[
+    // ---- Normal mode ----
+    {
+        "context": "vim_mode == normal && !menu",
+        "bindings": {
+            "space p v": "project_panel::ToggleFocus",
+
+            "ctrl-h": "workspace::ActivatePaneLeft",
+            "ctrl-l": "workspace::ActivatePaneRight",
+            "ctrl-j": "workspace::ActivatePaneDown",
+            "ctrl-k": "workspace::ActivatePaneUp",
+
+            "space f f": "file_finder::Toggle",
+            "space s f": "file_finder::Toggle",
+            "space f g": "pane::DeploySearch",
+            "space s g": "pane::DeploySearch",
+            "space f b": "tab_switcher::ToggleAll",
+            "space space": "tab_switcher::ToggleAll",
+            "space s h": "project_symbols::Toggle",
+
+            "g d": "editor::GoToDefinition",
+            "g r": "editor::FindAllReferences",
+            "g i": "editor::GoToImplementation",
+            "g t": "editor::GoToTypeDefinition",
+            "shift-k": "editor::Hover",
+            "space r n": "editor::Rename",
+            "space c a": "editor::ToggleCodeActions",
+            "space f": "editor::Format",
+
+            "space v": "pane::SplitRight",
+            "space h": "pane::SplitDown",
+            "space q": "diagnostics::Deploy",
+            "[ d": "editor::GoToPreviousDiagnostic",
+            "] d": "editor::GoToDiagnostic",
+
+            "space t t": "terminal_panel::Toggle",
+            "space b d": "pane::CloseActiveItem",
+            "tab": "pane::ActivateNextItem",
+            "shift-tab": "pane::ActivatePreviousItem",
+        },
+    },
+    // ---- Normal + visual ----
+    {
+        "context": "(vim_mode == normal || vim_mode == visual) && !menu",
+        "bindings": {
+            // Nearest thing to vim-easymotion in Zed (jump labels on visible words).
+            // Overrides Zed's default `g w` (rewrap). Delete if you'd rather keep rewrap.
+            "g w": "vim::HelixJumpToWord",
+        },
+    },
+    // ---- Visual mode ----
+    {
+        "context": "vim_mode == visual && !menu",
+        "bindings": {
+            "g c": "editor::ToggleComments",
+            "space c a": "editor::ToggleCodeActions",
+            ">": "vim::Indent",
+            "<": "vim::Outdent",
+        },
+    },
+    // ---- Insert mode ----
+    {
+        "context": "vim_mode == insert",
+        "bindings": {
+            "j k": "vim::NormalBefore",
+        },
+    },
+    // ---- vim.handleKeys = false in VS Code: these keys stay "normal editor" shortcuts ----
+    {
+        "context": "Editor && !menu",
+        "bindings": {
+            "ctrl-c": "editor::Copy",
+            "ctrl-x": "editor::Cut",
+            "ctrl-v": "editor::Paste",
+            "ctrl-a": "editor::SelectAll",
+            "ctrl-y": "editor::Redo",
+            "ctrl-n": "workspace::NewFile",
+            "ctrl-w": "pane::CloseActiveItem",
+            "ctrl-d": "editor::SelectNext",
+        },
+    },
+    // ---- Keep the file finder / tab switcher usable with the empty-pane state ----
+    {
+        "context": "EmptyPane || SharedScreen",
+        "bindings": {
+            "space f f": "file_finder::Toggle",
+            "space space": "tab_switcher::ToggleAll",
+        },
+    },
+]

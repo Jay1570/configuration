@@ -21,6 +21,7 @@
 .config/Code/User/profiles/*/*
 !.config/Code/User/profiles/*/settings.json
 !.config/Code/User/profiles/*/extensions.json
+.config/zed/themes
 
 # Ignore VS Code databases
 *.vscdb

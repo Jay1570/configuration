@@ -1,9 +1,11 @@
 {
   "$schema": "vscode://schemas/settings/default",
+  "workbench.iconTheme": "vs-seti",
   "workbench.colorTheme": "Dark 2026",
   "workbench.modernUIFrostedGlass": true,
   "workbench.experimental.modernUI": true,
   "workbench.experimental.modernUIEditorTabStyle": "pill",
+  "workbench.editor.experimental.emptyEditorHintActions": true,
   "workbench.startupEditor": "none",
   "workbench.editor.empty.hint": "hidden",
   "workbench.secondarySideBar.defaultVisibility": "hidden",
@@ -506,10 +508,12 @@
     "<C-u>": true
   },
   "workbench.settings.applyToAllProfiles": [
+    "workbench.iconTheme",
     "workbench.colorTheme",
     "workbench.modernUIFrostedGlass",
     "workbench.experimental.modernUI",
     "workbench.experimental.modernUIEditorTabStyle",
+    "workbench.editor.experimental.emptyEditorHintActions",
     "workbench.startupEditor",
     "workbench.editor.empty.hint",
     "workbench.secondarySideBar.defaultVisibility",
